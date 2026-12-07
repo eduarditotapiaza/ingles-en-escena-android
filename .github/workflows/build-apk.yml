@@ -14,11 +14,11 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v5
 
-      - name: Configurar Java
+      - name: Configurar Java 21
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Instalar Flutter
         uses: subosito/flutter-action@v2
@@ -32,6 +32,12 @@ jobs:
       - name: Preparar Android
         working-directory: ingles_en_escena_v01
         run: flutter create --platforms=android --org com.inglesenescena .
+
+      - name: Configurar Java para Flutter
+        run: |
+          flutter config --jdk-dir="$JAVA_HOME"
+          java -version
+          flutter doctor -v
 
       - name: Instalar dependencias
         working-directory: ingles_en_escena_v01
