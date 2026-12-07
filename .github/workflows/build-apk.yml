@@ -1,0 +1,46 @@
+name: Compilar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Descomprimir proyecto
+        run: unzip -o Ingles_en_Escena_V0_1.zip
+
+      - name: Preparar Android
+        working-directory: ingles_en_escena_v01
+        run: flutter create --platforms=android --org com.inglesenescena .
+
+      - name: Instalar dependencias
+        working-directory: ingles_en_escena_v01
+        run: flutter pub get
+
+      - name: Compilar APK
+        working-directory: ingles_en_escena_v01
+        run: flutter build apk --debug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ingles-en-Escena-V0.1
+          path: ingles_en_escena_v01/build/app/outputs/flutter-apk/app-debug.apk
