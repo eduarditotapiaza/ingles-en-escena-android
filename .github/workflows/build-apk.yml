@@ -28,8 +28,8 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          unzip -t Ingles_en_Escena_V0_2_visual.zip
-          unzip -o Ingles_en_Escena_V0_2_visual.zip
+          unzip -t Ingles_en_Escena_V0_3.zip
+          unzip -o Ingles_en_Escena_V0_3.zip
 
       - name: Preparar Android
         working-directory: ingles_en_escena_v01
@@ -52,5 +52,5 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ingles-en-Escena-V0.2-Release
+          name: Ingles-en-Escena-V0.3-Release
           path: ingles_en_escena_v01/build/app/outputs/flutter-apk/app-release.apk
