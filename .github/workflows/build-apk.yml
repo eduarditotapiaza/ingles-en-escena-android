@@ -62,6 +62,20 @@ jobs:
         working-directory: ingles_en_escena_v01
         run: flutter pub get
 
+      - name: Corregir sintaxis del giro 3D V0.8
+        working-directory: ingles_en_escena_v01
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('lib/main.dart')
+          source = p.read_text(encoding='utf-8')
+          before = 'fontSize:12))]));})),'
+          after = 'fontSize:12))])));})),'
+          assert source.count(before) == 1, 'No se encontro exactamente el bloque de giro 3D esperado'
+          p.write_text(source.replace(before, after), encoding='utf-8')
+          PY
+          dart format lib/main.dart
+
       - name: Compilar APK Release
         working-directory: ingles_en_escena_v01
         run: flutter build apk --release
