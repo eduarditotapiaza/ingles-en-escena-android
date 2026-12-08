@@ -28,8 +28,8 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          unzip -t Ingles_en_Escena_V1_2.zip
-          unzip -o Ingles_en_Escena_V1_2.zip
+          unzip -t Ingles_en_Escena_V1_3.zip
+          unzip -o Ingles_en_Escena_V1_3.zip
 
       - name: Preparar Android
         working-directory: ingles_en_escena_v01
@@ -62,19 +62,6 @@ jobs:
         working-directory: ingles_en_escena_v01
         run: flutter pub get
 
-      - name: Corregir parentesis de niveles V1.2
-        working-directory: ingles_en_escena_v01
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('lib/main.dart')
-          s = p.read_text(encoding='utf-8')
-          before = 'fontSize:12)))]))))))])]);'
-          after = 'fontSize:12)))])))))])]);'
-          assert s.count(before) == 1
-          p.write_text(s.replace(before, after), encoding='utf-8')
-          PY
-
       - name: Validar sintaxis Dart
         working-directory: ingles_en_escena_v01
         run: dart format lib/main.dart
@@ -86,5 +73,5 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ingles-en-Escena-V1.2-Release
+          name: Ingles-en-Escena-V1.3-Release
           path: ingles_en_escena_v01/build/app/outputs/flutter-apk/app-release.apk
