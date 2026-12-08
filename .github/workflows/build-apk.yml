@@ -28,8 +28,8 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          unzip -t Ingles_en_Escena_V0_8.zip
-          unzip -o Ingles_en_Escena_V0_8.zip
+          unzip -t Ingles_en_Escena_V1_1.zip
+          unzip -o Ingles_en_Escena_V1_1.zip
 
       - name: Preparar Android
         working-directory: ingles_en_escena_v01
@@ -62,19 +62,9 @@ jobs:
         working-directory: ingles_en_escena_v01
         run: flutter pub get
 
-      - name: Corregir sintaxis del giro 3D V0.8
+      - name: Validar sintaxis Dart
         working-directory: ingles_en_escena_v01
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('lib/main.dart')
-          source = p.read_text(encoding='utf-8')
-          before = 'fontSize:12))]));})),'
-          after = 'fontSize:12))])));})),'
-          assert source.count(before) == 1, 'No se encontro exactamente el bloque de giro 3D esperado'
-          p.write_text(source.replace(before, after), encoding='utf-8')
-          PY
-          dart format lib/main.dart
+        run: dart format lib/main.dart
 
       - name: Compilar APK Release
         working-directory: ingles_en_escena_v01
@@ -83,5 +73,5 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ingles-en-Escena-V0.8-Release
+          name: Ingles-en-Escena-V1.1-Release
           path: ingles_en_escena_v01/build/app/outputs/flutter-apk/app-release.apk
