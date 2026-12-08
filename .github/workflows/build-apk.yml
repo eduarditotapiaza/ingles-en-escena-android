@@ -28,12 +28,29 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          unzip -t Ingles_en_Escena_V0_5.zip
-          unzip -o Ingles_en_Escena_V0_5.zip
+          unzip -t Ingles_en_Escena_V0_6.zip
+          unzip -o Ingles_en_Escena_V0_6.zip
 
       - name: Preparar Android
         working-directory: ingles_en_escena_v01
         run: flutter create --platforms=android --org com.inglesenescena .
+
+      - name: Garantizar permiso de Internet
+        working-directory: ingles_en_escena_v01
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          ns = '{http://schemas.android.com/apk/res/android}'
+          ET.register_namespace('android', ns[1:-1])
+          tree = ET.parse(p)
+          root = tree.getroot()
+          if not any(e.get(ns+'name') == 'android.permission.INTERNET' for e in root.findall('uses-permission')):
+              root.insert(0, ET.Element('uses-permission', {ns+'name': 'android.permission.INTERNET'}))
+              tree.write(p, encoding='utf-8', xml_declaration=True)
+          assert any(e.get(ns+'name') == 'android.permission.INTERNET' for e in root.findall('uses-permission'))
+          PY
 
       - name: Configurar Java para Flutter
         run: |
@@ -52,5 +69,5 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ingles-en-Escena-V0.5-Release
+          name: Ingles-en-Escena-V0.6-Release
           path: ingles_en_escena_v01/build/app/outputs/flutter-apk/app-release.apk
